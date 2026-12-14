@@ -533,18 +533,15 @@ window.PORTFOLIO_DATA = {
         "copyEmail": "Copy Email",
         "copied": "Email copied!",
         "directTitle": "Direct Channels",
+        "formTitle": "Leave a Message",
         "formName": "Your Name",
         "formNamePh": "e.g. Karim Hassan",
-        "formEmail": "Email Address",
-        "formEmailPh": "name@company.com",
-        "formSubject": "Project Type",
-        "formSubjectPh": "Full-Stack Web App / API / Consulting",
-        "formMessage": "Tell me about your idea",
-        "formMessagePh": "Goals, timeline, or links you'd like to share...",
+        "formMessage": "Your Message",
+        "formMessagePh": "Write your message here...",
         "formSubmit": "Send Message",
-        "formNote": "Instant preview mode — configure formEndpoint in js/data.js to receive live submissions, or send directly via email.",
-        "formSuccess": "Message prepared! Opening your mail client or ready to dispatch via your configured endpoint.",
-        "formError": "Please fill in your name, a valid email, and a short message."
+        "formNote": "Opens WhatsApp with your name and message ready to send (or submits to formEndpoint if configured in js/data.js).",
+        "formSuccess": "Message ready! Opening WhatsApp to send your message.",
+        "formError": "Please enter your name and a message."
       },
       "modal": {
         "role": "Role",
@@ -668,18 +665,15 @@ window.PORTFOLIO_DATA = {
         "copyEmail": "نسخ الإيميل",
         "copied": "تم نسخ الإيميل!",
         "directTitle": "قنوات التواصل المباشر",
+        "formTitle": "اترك رسالة",
         "formName": "الاسم",
         "formNamePh": "مثال: كريم حسن",
-        "formEmail": "البريد الإلكتروني",
-        "formEmailPh": "name@company.com",
-        "formSubject": "نوع المشروع",
-        "formSubjectPh": "تطبيق ويب متكامل / تطوير API / استشارة",
-        "formMessage": "احكيلي عن مشروعك",
-        "formMessagePh": "الأهداف، الجدول الزمني، أو أي تفاصيل تحب تشاركها...",
+        "formMessage": "الرسالة",
+        "formMessagePh": "اكتب رسالتك هنا...",
         "formSubmit": "إرسال الرسالة",
-        "formNote": "وضع المعاينة التفاعلي — يمكنك إضافة رابط Formspree في js/data.js لاستقبال الرسائل مباشرة أو الإرسال عبر البريد.",
-        "formSuccess": "تم تجهيز رسالتك بنجاح! شكراً لتواصلك.",
-        "formError": "من فضلك أدخل الاسم، وبريد إلكتروني صحيح، ورسالة قصيرة."
+        "formNote": "سيتم فتح واتساب برسالتك واسمك جاهزين للإرسال (أو الإرسال عبر formEndpoint عند إعداده في js/data.js).",
+        "formSuccess": "تم تجهيز رسالتك! جاري فتح واتساب لإرسالها.",
+        "formError": "من فضلك أدخل اسمك ورسالتك."
       },
       "modal": {
         "role": "الدور",
@@ -696,7 +690,6 @@ window.PORTFOLIO_DATA = {
         "empty": "لا توجد نتائج مطابقة."
       },
       "footer": {
-        "builtWith": "مصمم بالكامل بـ HTML و CSS و JS · يدعم العربية والإنجليزية",
         "backTop": "العودة للأعلى"
       }
     }
