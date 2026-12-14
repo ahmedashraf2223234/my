@@ -81,13 +81,10 @@
     directTitle: document.getElementById("directTitle"),
     socialCards: document.getElementById("socialCards"),
     contactForm: document.getElementById("contactForm"),
+    formTitle: document.getElementById("formTitle"),
     labelName: document.getElementById("labelName"),
-    labelEmail: document.getElementById("labelEmail"),
-    labelSubject: document.getElementById("labelSubject"),
     labelMessage: document.getElementById("labelMessage"),
     formName: document.getElementById("formName"),
-    formEmail: document.getElementById("formEmail"),
-    formSubject: document.getElementById("formSubject"),
     formMessage: document.getElementById("formMessage"),
     formSubmitText: document.getElementById("formSubmitText"),
     formFeedback: document.getElementById("formFeedback"),
@@ -230,6 +227,22 @@
     };
 
     return visuals[visualType] || visuals.dashboard;
+  }
+
+  function getSocialIcon(id) {
+    const key = String(id || "").toLowerCase();
+    const icons = {
+      linkedin: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>`,
+      upwork: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.548-1.405-.002-2.543-1.143-2.545-2.548V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z"/></svg>`,
+      whatsapp: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.32a8.188 8.188 0 0 1-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.86.84-.86 2.05 0 1.21.88 2.37 1 2.54.13.16 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.51.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.64.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.04-.38-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.55-1.34-.76-1.84-.2-.48-.4-.42-.55-.43h-.47z"/></svg>`,
+      instagram: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>`,
+      facebook: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z"/></svg>`,
+      github: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>`,
+      x: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+      twitter: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+      email: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`
+    };
+    return icons[key] || `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`;
   }
 
   /* ================= RENDER SECTIONS ================= */
@@ -376,7 +389,6 @@
     set("acadCourseTitle", ac.courseworkTitle);
     document.getElementById("acadCourses").innerHTML = ac.coursework.map((c) => `<li>${escapeHtml(c)}</li>`).join("");
     els.servicesGrid.parentElement.querySelectorAll("#servicesTag, #servicesHeading, #servicesGrid").forEach((e) => (e.hidden = !DATA.services.length));
-    els.formName.closest("form").hidden = !DATA.config.email;
     els.ctaResume.hidden = !DATA.config.resumeUrl;
     document.querySelector(".email-pill-box").hidden = !DATA.config.email;
 
@@ -410,10 +422,13 @@
     els.socialCards.innerHTML = DATA.config.socials
       .map(
         (s) => `
-        <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="social-card">
-          <div>
-            <strong>${escapeHtml(s.label)}</strong>
-            <span>${escapeHtml(s.handle)}</span>
+        <a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer" class="social-card" data-platform="${escapeHtml(s.id)}">
+          <div class="social-card-main">
+            <span class="social-logo" aria-hidden="true">${getSocialIcon(s.id)}</span>
+            <div>
+              <strong>${escapeHtml(s.label)}</strong>
+              <span>${escapeHtml(s.handle)}</span>
+            </div>
           </div>
           <svg class="icon-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M5 12h14M13 5l7 7-7 7" />
@@ -422,12 +437,9 @@
       )
       .join("");
 
+    if (els.formTitle) els.formTitle.textContent = ui.contact.formTitle;
     els.labelName.textContent = ui.contact.formName;
     els.formName.placeholder = ui.contact.formNamePh;
-    els.labelEmail.textContent = ui.contact.formEmail;
-    els.formEmail.placeholder = ui.contact.formEmailPh;
-    els.labelSubject.textContent = ui.contact.formSubject;
-    els.formSubject.placeholder = ui.contact.formSubjectPh;
     els.labelMessage.textContent = ui.contact.formMessage;
     els.formMessage.placeholder = ui.contact.formMessagePh;
     els.formSubmitText.textContent = ui.contact.formSubmit;
@@ -976,12 +988,9 @@
       e.preventDefault();
       const ui = DATA.ui[state.lang].contact;
       const name = els.formName.value.trim();
-      const email = els.formEmail.value.trim();
-      const subject = els.formSubject.value.trim();
       const message = els.formMessage.value.trim();
 
-      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-      if (!name || !emailValid || !message) {
+      if (!name || !message) {
         els.formFeedback.className = "form-feedback is-error";
         els.formFeedback.textContent = ui.formError;
         return;
@@ -992,7 +1001,7 @@
           const res = await fetch(DATA.config.formEndpoint, {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify({ name, email, subject, message })
+            body: JSON.stringify({ name, message })
           });
           if (!res.ok) throw new Error("Submit failed");
           els.formFeedback.className = "form-feedback is-success";
@@ -1005,9 +1014,20 @@
         return;
       }
 
-      const mailSubject = encodeURIComponent(subject || `Portfolio Inquiry from ${name}`);
-      const mailBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
-      window.location.href = `mailto:${DATA.config.email}?subject=${mailSubject}&body=${mailBody}`;
+      const whatsappSocial = DATA.config.socials.find((s) => s.id === "whatsapp");
+      const textPayload = encodeURIComponent(`Name: ${name}\n\n${message}`);
+      if (whatsappSocial && whatsappSocial.url) {
+        const sep = whatsappSocial.url.includes("?") ? "&" : "?";
+        window.open(`${whatsappSocial.url}${sep}text=${textPayload}`, "_blank", "noopener,noreferrer");
+      } else if (DATA.config.phone) {
+        const cleanPhone = DATA.config.phone.replace(/\D/g, "");
+        const intlPhone = cleanPhone.startsWith("0") ? `20${cleanPhone.slice(1)}` : cleanPhone;
+        window.open(`https://wa.me/${intlPhone}?text=${textPayload}`, "_blank", "noopener,noreferrer");
+      } else if (DATA.config.email) {
+        const mailSubject = encodeURIComponent(`Portfolio Message from ${name}`);
+        window.location.href = `mailto:${DATA.config.email}?subject=${mailSubject}&body=${textPayload}`;
+      }
+
       els.formFeedback.className = "form-feedback is-success";
       els.formFeedback.textContent = ui.formSuccess;
       els.contactForm.reset();
